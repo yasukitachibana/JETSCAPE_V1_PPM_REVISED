@@ -53,7 +53,7 @@ SourceGauss::SourceGauss( int run_num_in,
 
         eta_max = sigma_cut * sigma_l;
         n_eta = 2.0*int(eta_max/deta_sub);
-        deta = eta_max/n_eta;
+        deta = 2.0*eta_max/n_eta;
 
         correction = Correction();
         
