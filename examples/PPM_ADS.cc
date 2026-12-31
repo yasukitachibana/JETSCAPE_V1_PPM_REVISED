@@ -30,7 +30,7 @@
 #include "JetScapeWriterHepMC.h"
 #endif
 
-// User modules derived from jetscape framework clasess
+// User modules derived from jetscape framework classes
 //#include "AdSCFT.h"
 //#include "Matter.h"
 //#include "Martini.h"
@@ -75,7 +75,7 @@ int main(int argc, char** argv)
         JSINFO << "input xml file name: " << argv[1];
         JSINFO << "event number: " << atoi(argv[2]);
     }else{
-        JSINFO << "please put positive integer for event numver";
+        JSINFO << "please put positive integer for event number";
         JSINFO << "./PPM_ADS [xml filename] [event number]";
         JSINFO << "exit";
         exit(-1);
@@ -110,14 +110,14 @@ int main(int argc, char** argv)
   jetscape->Add(trento);
   jetscape->Add(hydro);
 
-  // Intialize all modules tasks
+  // Initialize all modules tasks
   jetscape->Init();
 
   // Run JetScape with all task/modules as specified ...
   jetscape->Exec();
 
   // "dummy" so far ...
-  // Most thinkgs done in write and clear ...
+  // Most things done in write and clear ...
   jetscape->Finish();
   
   INFO_NICE<<"Finished!";

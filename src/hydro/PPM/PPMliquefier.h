@@ -34,7 +34,7 @@ private:
     SCGrid &arena;
     
     std::shared_ptr<Coordinates> coord;
-    std::shared_ptr<FluidValuables> fval;
+    std::shared_ptr<FluidVariables> fval;
     std::unique_ptr<PartonCloud> p_cloud;
     
     int run_num;
@@ -67,7 +67,7 @@ private:
 public:
     Liquefier( int run_num_in,
               std::shared_ptr<Coordinates> coord_in,
-              std::shared_ptr<FluidValuables> fval_in,
+              std::shared_ptr<FluidVariables> fval_in,
               InitData &DATA_in,
               SCGrid &arena_in);
     

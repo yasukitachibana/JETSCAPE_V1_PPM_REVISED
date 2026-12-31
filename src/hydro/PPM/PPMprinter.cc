@@ -30,7 +30,7 @@ Printer::Printer( int run_num_in,
         transverse_square = DATA.transverse_square;
         
         profile_filename = GenerateProfileFilename();
-        SurvayConfiguration();
+        SurveyConfiguration();
         
     }else{
         JSINFO << "<-[PPM] Printer: OFF ->";
@@ -108,7 +108,7 @@ void Printer::PrintProfile( int ppm_status ){
 }
 
 
-void Printer::SurvayConfiguration(){
+void Printer::SurveyConfiguration(){
     
     int n_x_in = 0;
     double x_min = coord->GetX(3)*hbarc;

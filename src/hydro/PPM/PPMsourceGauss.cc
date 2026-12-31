@@ -10,7 +10,7 @@ using namespace std;
 
 SourceGauss::SourceGauss( int run_num_in,
                          std::shared_ptr<Coordinates> coord_in,
-                         std::shared_ptr<FluidValuables> fval_in,
+                         std::shared_ptr<FluidVariables> fval_in,
                          InitData &DATA_in,
                          SCGrid &arena_in
                          ):DATA(DATA_in), arena(arena_in){
@@ -24,7 +24,7 @@ SourceGauss::SourceGauss( int run_num_in,
     tinyxml2::XMLElement *pliq=ppm->FirstChildElement("PPMsourceGauss");
     
     string s = pliq->FirstChildElement( "name" )->GetText();
-    JSINFO <<"<-[PPM] "<< s << " to be initilizied ... ->";
+    JSINFO <<"<-[PPM] "<< s << " to be initialized ... ->";
     
     if (pliq) {
 
@@ -57,7 +57,7 @@ SourceGauss::SourceGauss( int run_num_in,
 
         correction = Correction();
         
-        JSINFO << "<-[PPM] "<< s << " is initilizied ... ->";
+        JSINFO << "<-[PPM] "<< s << " is initialized ... ->";
 
     } else {
         JSWARN << " : PPM SourceGauss not properly initialized in XML file ...";
@@ -237,7 +237,7 @@ void SourceGauss::AddSourceTauEta(){
 
     }
 
-    JSINFO << "<-[PPM] Lost Parton Momenutm (total), "
+    JSINFO << "<-[PPM] Lost Parton Momentum (total), "
     << "E = " << partonE << " GeV, "
     << "Px = " << partonPx << " GeV/c, "
     << "Py = " << partonPy << " GeV/c, "

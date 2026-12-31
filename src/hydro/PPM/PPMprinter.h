@@ -40,7 +40,7 @@ private:
     
     std::string GenerateProfileFilename();
     
-    void SurvayConfiguration();
+    void SurveyConfiguration();
     
     double hbc3 = 1.0;
     

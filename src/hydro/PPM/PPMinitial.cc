@@ -259,7 +259,7 @@ void Initial::InitProfile3DGaussian(){
                     //                    << "| x: "<<x
                     //                    << ", y: "<<y
                     //                    << ", z: "<<z
-                    //                    << "| enegy density: "<<epsilon;
+                    //                    << "| energy density: "<<epsilon;
                 }else{
                     
                     arena(ix,iy,ieta).epsilon = 0.0;
@@ -547,7 +547,7 @@ double Initial::GetEta(int ieta){
 
 
 void Initial::InitProfileFromPreeq(){
-    JSINFO << "<-[PPM] Generating Initial Condition from Pre-eq. Modlue ->";
+    JSINFO << "<-[PPM] Generating Initial Condition from Pre-eq. Module ->";
     double tau_init = DATA.tau0/hbarc;
     JSINFO << "<-[PPM] Initial tau = " << DATA.tau0 << "fm/c (= " << tau_init << "GeV^-1) ->";
 

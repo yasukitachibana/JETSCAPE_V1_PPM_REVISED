@@ -213,13 +213,13 @@
         <profileOutput>profile_out_ev1.txt</profileOutput>
 	<evolutionRecord>0</evolutionRecord>
 
-	<PPMLiquifier>
-	  <name> PPMLiquifier </name>
+	<PPMLiquefier>
+	  <name> PPMLiquefier </name>
 	  <d_diff>0.8</d_diff>
 	  <t_damp>1.2</t_damp>
 	  <tau_relax>1.0</tau_relax>
 	  <sourceInput>source_out_ev1.txt</sourceInput>
-	</PPMLiquifier>
+	</PPMLiquefier>
     </PPM>
 
     <!-- PPM  -->
@@ -244,13 +244,13 @@
         <profileOutput>profile_out_ev1.txt</profileOutput>
         <evolutionRecord>0</evolutionRecord>
 
-        <PPMLiquifier>
-          <name> PPMLiquifier </name>
+        <PPMLiquefier>
+          <name> PPMLiquefier </name>
           <d_diff>0.8</d_diff>
           <t_damp>1.2</t_damp>
           <tau_relax>1.0</tau_relax>
           <sourceInput>source_out_ev1.txt</sourceInput>
-        </PPMLiquifier>
+        </PPMLiquefier>
 
 
     </PPM>

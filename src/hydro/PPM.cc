@@ -37,7 +37,7 @@ void PPM::InitializeHydro(Parameter parameter_list) {
     
     if (ppm) {
         string s = ppm->FirstChildElement( "name" )->GetText();
-        JSDEBUG << s << " to be initilizied ...";
+        JSDEBUG << s << " to be initialized ...";
         Welcome();
         
         int test_mode;
@@ -296,8 +296,8 @@ void PPM::GetHydroInfo(real t, real x, real y, real z,
     // create the unique FluidCellInfo here
     fluid_cell_info_ptr=make_unique<FluidCellInfo>();
     
-    // assign all the quantites to JETSCAPE output
-    // thermodyanmic quantities
+    // assign all the quantities to JETSCAPE output
+    // thermodynamic quantities
     
     if (hydro_status == FINISHED)
     {

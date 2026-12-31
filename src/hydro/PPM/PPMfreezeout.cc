@@ -7,7 +7,7 @@ using namespace std;
 
 Freezeout::Freezeout( int run_num_in,
                      std::shared_ptr<Coordinates> coord_in,
-                     std::shared_ptr<FluidValuables> fval_in,
+                     std::shared_ptr<FluidVariables> fval_in,
                      std::shared_ptr<EOS> eos_in,
                      InitData &DATA_in,
                      SCGrid &arena_in
@@ -146,7 +146,7 @@ void Freezeout::IsochronousFreezeout( int threshold ){
                 << u_surface[2] << " "// u2
                 << u_surface[3] << " "// u3
                 << e_surface << " "// energy density in [GeV^4]
-                << temp_surface << " "// temparature in [GeV]
+                << temp_surface << " "// temperature in [GeV]
                 << 0.0 << " " // for muB
                 << (e_surface+p_surface)/temp_surface << " " // (e+p)/T
                 << 0.0 << " " << 0.0 << " " << 0.0 << " " << 0.0 << " " << 0.0 << " " // for Wmunu
@@ -236,16 +236,16 @@ void Freezeout::BulkFreezeout(const std::array<int, 3> &i_cell,
     double temp_curr = arena(i_cell[0],i_cell[1],i_cell[2]).T;
     
     int sign;
-    bool bulk_freezed_out = false;
+    bool bulk_frozen_out = false;
     if( temp_prev > temp_fo  && temp_curr <= temp_fo) { //cooling
         sign = 1;
-        bulk_freezed_out = true;
+        bulk_frozen_out = true;
     }else if( temp_prev <= temp_fo  && temp_curr > temp_fo ){//heating
         sign = -1;
-        bulk_freezed_out = true;
+        bulk_frozen_out = true;
     }
     
-    if( bulk_freezed_out ){
+    if( bulk_frozen_out ){
         
         double   x_surface = x_cell[0];
         double   y_surface = x_cell[1];
@@ -270,7 +270,7 @@ void Freezeout::BulkFreezeout(const std::array<int, 3> &i_cell,
         << u_surface[2] << " "// u2
         << u_surface[3] << " "// u3
         << e_surface << " "// energy density in [GeV^4]
-        << temp_surface << " "// temparature in [GeV]
+        << temp_surface << " "// temperature in [GeV]
         << 0.0 << " " // for muB
         << (e_surface+p_surface)/temp_surface << " " // (e+p)/T
         << 0.0 << " " << 0.0 << " " << 0.0 << " " << 0.0 << " " << 0.0 << " " // for Wmunu
@@ -301,16 +301,16 @@ void Freezeout::SurfaceFreezeout(const std::array<int, 3> &i_cell,
         double temp_next = arena(ix_next,iy_next,ieta_next).T;
         
         int sign;
-        bool surface_freezed_out = false;
+        bool surface_frozen_out = false;
         if( temp_curr > temp_fo  && temp_next <= temp_fo) { //cooling
             sign = 1;
-            surface_freezed_out = true;
+            surface_frozen_out = true;
         }else if( temp_curr <= temp_fo  && temp_next > temp_fo ){//heating
             sign = -1;
-            surface_freezed_out = true;
+            surface_frozen_out = true;
         }
         
-        if( surface_freezed_out ){
+        if( surface_frozen_out ){
             
             coord->CountTau( -0.5 );
             
@@ -348,7 +348,7 @@ void Freezeout::SurfaceFreezeout(const std::array<int, 3> &i_cell,
             << u_surface[2] << " "// u2
             << u_surface[3] << " "// u3
             << e_surface << " "// energy density in [GeV^4]
-            << temp_surface << " "// temparature in [GeV]
+            << temp_surface << " "// temperature in [GeV]
             << 0.0 << " " // for muB
             << (e_surface+p_surface)/temp_surface << " " // (e+p)/T
             << 0.0 << " " << 0.0 << " " << 0.0 << " " << 0.0 << " " << 0.0 << " " // for Wmunu

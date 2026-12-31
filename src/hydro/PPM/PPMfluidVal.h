@@ -11,7 +11,7 @@
 #include <string>
 #include <iostream>
 
-class FluidValuables{
+class FluidVariables{
     
 private:
     
@@ -31,15 +31,15 @@ private:
     
     double initTotalE, initTotalPx, initTotalPy, initTotalPz;
     
-    double (FluidValuables::*U_0)( double e, double p, double u0);
-    double (FluidValuables::*U_i)( double e, double p, double u0, double ux);
-    double (FluidValuables::*U_c)( double rhob, double u0 );
-    double (FluidValuables::*ZeroComp)( double U0, double U3, double eta);
-    double (FluidValuables::*ThirdComp)( double U0, double U3, double eta);
-    double (FluidValuables::*Difference)(double U, double vx, double p);
-    double (FluidValuables::*GetEfromU)( double Uabs, double U0, double vtilde);
-    std::string (FluidValuables::*AskDirection3)( int direction );
-    std::string (FluidValuables::*AskDirection5)( int d5 );
+    double (FluidVariables::*U_0)( double e, double p, double u0);
+    double (FluidVariables::*U_i)( double e, double p, double u0, double ux);
+    double (FluidVariables::*U_c)( double rhob, double u0 );
+    double (FluidVariables::*ZeroComp)( double U0, double U3, double eta);
+    double (FluidVariables::*ThirdComp)( double U0, double U3, double eta);
+    double (FluidVariables::*Difference)(double U, double vx, double p);
+    double (FluidVariables::*GetEfromU)( double Uabs, double U0, double vtilde);
+    std::string (FluidVariables::*AskDirection3)( int direction );
+    std::string (FluidVariables::*AskDirection5)( int d5 );
 
     
     double U_tau( double e, double p, double u0);
@@ -70,11 +70,11 @@ private:
                          double &e, double &rhob, double &p, double &temp );
     
 public:
-    FluidValuables(std::shared_ptr<EOS> eos_in,
+    FluidVariables(std::shared_ptr<EOS> eos_in,
                    std::shared_ptr<Coordinates> coord_in,
                    InitData &DATA_in,
                    SCGrid &arena_in);
-    ~FluidValuables();// destructor
+    ~FluidVariables();// destructor
     
     void SetCartesian();
     void SetTauEta();

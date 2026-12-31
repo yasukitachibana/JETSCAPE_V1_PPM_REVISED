@@ -29,7 +29,7 @@ Evolve::~Evolve(){
 void Evolve::InitialSetting(){
     
     coord = std::make_shared<Coordinates>( DATA );
-    fval = std::make_shared<FluidValuables>( eos, coord, DATA, arena );
+    fval = std::make_shared<FluidVariables>( eos, coord, DATA, arena );
     
     if( DATA.profileType == 2 || DATA.profileType == 3 ){
         JSINFO << "<-[PPM] Set Cartesian Coordinates ->";
@@ -134,7 +134,7 @@ void Evolve::StepDtau( int it, std::array<int, 3> &evoDir ){
             liquefier->AddSourceCart();
         }else if(DATA.source==2){
             JSINFO
-            << "<-[PPM] Causal Source for Cartesiaqn coordinates is coming soon. Exit. ->";
+            << "<-[PPM] Causal Source for Cartesian coordinates is coming soon. Exit. ->";
             exit(-1);
         }
 
@@ -205,10 +205,10 @@ void Evolve::MiniStep( double strang, int direction ){
             SetMono( U_R[1], U_L[1], U_mem[2] );
             
             double p_dummy;
-            GetBorderValuables( U_L[1], direction,
+            GetBorderVariables( U_L[1], direction,
                                v_L[1], c_L[1], p_dummy );
             
-            GetBorderValuables( U_R[1], direction,
+            GetBorderVariables( U_R[1], direction,
                                v_R[1], c_R[1], p_dummy );
             
                         
@@ -228,10 +228,10 @@ void Evolve::MiniStep( double strang, int direction ){
                 
                 SetMono( U_R[1], U_L[1], U_mem[2] );
                 
-                GetBorderValuables( U_L[1], direction,
+                GetBorderVariables( U_L[1], direction,
                                    v_L[1], c_L[1], p_dummy );
                 
-                GetBorderValuables( U_R[1], direction,
+                GetBorderVariables( U_R[1], direction,
                                    v_R[1], c_R[1], p_dummy );
                 
                 std::array<double, 5> U_minus = {0.,0.,0.,0.,0.};
@@ -364,7 +364,7 @@ void Evolve::SetMonoComponent( double &UR, double &UL, double &UU){
     }
 }
 
-void Evolve::GetBorderValuables(std::array<double, 5> &U, int direction,
+void Evolve::GetBorderVariables(std::array<double, 5> &U, int direction,
                                 double &vx, double &c, double &p){
     double det = U[0]*U[0];
     
@@ -503,12 +503,12 @@ void Evolve::GetFluxHlle(std::array<double, 5> &U_surf,
     double p_plus, p_minus;
     double b_plus, b_minus;
     
-    GetBorderValuables(U_plus, direction,
+    GetBorderVariables(U_plus, direction,
                        v_plus,
                        c_plus,
                        p_plus);
     
-    GetBorderValuables(U_minus, direction,
+    GetBorderVariables(U_minus, direction,
                        v_minus,
                        c_minus,
                        p_minus);

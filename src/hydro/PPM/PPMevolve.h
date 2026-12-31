@@ -35,7 +35,7 @@ private:
     std::unique_ptr<Liquefier> liquefier;
     std::unique_ptr<SourceGauss> source_gauss;
     std::unique_ptr<Freezeout> freezeout;
-    std::shared_ptr<FluidValuables> fval;
+    std::shared_ptr<FluidVariables> fval;
     std::unique_ptr<Printer> printer;
     
     
@@ -93,7 +93,7 @@ private:
                  std::array<double, 5> &UU );
     void SetMonoComponent(double& UR, double& UL, double& UU);
     
-    void GetBorderValuables(std::array<double, 5> &U, int direction,
+    void GetBorderVariables(std::array<double, 5> &U, int direction,
                             double &vx, double &c, double &p);
     
     void SetUmem(const std::array<int, 3> &i_evo,

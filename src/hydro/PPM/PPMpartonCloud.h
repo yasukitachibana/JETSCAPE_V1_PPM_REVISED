@@ -1,5 +1,5 @@
-#ifndef PATON_CLOUD_H_
-#define PATON_CLOUD_H_
+#ifndef PARTON_CLOUD_H_
+#define PARTON_CLOUD_H_
 
 #include <string>
 #include <vector>

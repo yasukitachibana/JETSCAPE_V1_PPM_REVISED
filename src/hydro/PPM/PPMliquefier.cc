@@ -10,7 +10,7 @@ using namespace std;
 
 Liquefier::Liquefier( int run_num_in,
                      std::shared_ptr<Coordinates> coord_in,
-                     std::shared_ptr<FluidValuables> fval_in,
+                     std::shared_ptr<FluidVariables> fval_in,
                      InitData &DATA_in,
                      SCGrid &arena_in
                      ):DATA(DATA_in), arena(arena_in){
@@ -24,7 +24,7 @@ Liquefier::Liquefier( int run_num_in,
     tinyxml2::XMLElement *pliq=ppm->FirstChildElement("PPMLiquefier");
 
     string s = pliq->FirstChildElement( "name" )->GetText();
-    JSINFO <<"<-[PPM] "<< s << " to be initilizied ... ->";
+    JSINFO <<"<-[PPM] "<< s << " to be initialized ... ->";
     
     if (pliq) {
         source_input_file = pliq->FirstChildElement("sourceInput")->GetText();
@@ -48,7 +48,7 @@ Liquefier::Liquefier( int run_num_in,
         partonE = 0.0, partonPx = 0.0, partonPy = 0.0, partonPz = 0.0;
         sourceE = 0.0, sourcePx = 0.0, sourcePy = 0.0, sourcePz = 0.0;
 
-        JSINFO << "<-[PPM] "  << s << " is initilizied ... ->";
+        JSINFO << "<-[PPM] "  << s << " is initialized ... ->";
 
     } else {
         JSWARN << " : PPM Liquefier not properly initialized in XML file ...";
@@ -285,7 +285,7 @@ double Liquefier::CausalDiffusionGreenFunctionDeltaValue(double delta_t, double 
 ////- function for debug
 //void Liquefier::ConservationCheck(){
 //    
-//    JSINFO << "Checking the conservation in Causal Diffusin Green Function";
+//    JSINFO << "Checking the conservation in Causal Diffusion Green Function";
 //    ofstream ofs;
 //    ofs.open( "test.txt" );
 //

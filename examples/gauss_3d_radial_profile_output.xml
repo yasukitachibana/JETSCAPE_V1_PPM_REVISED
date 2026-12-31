@@ -215,13 +215,13 @@
         <profileOutput>gaussian_3d_radial_profile</profileOutput>
         <evolutionRecord>2</evolutionRecord>
 
-        <PPMLiquifier>
-          <name> PPMLiquifier </name>
+        <PPMLiquefier>
+          <name> PPMLiquefier </name>
           <d_diff>0.8</d_diff>
           <t_damp>1.2</t_damp>
           <tau_relax>1.0</tau_relax>
           <sourceInput>/Users/yasukitachibana/Dropbox/Codes/JETSCAPE_V1_SRC_OUT/build/source_ev1.txt</sourceInput>
-        </PPMLiquifier>
+        </PPMLiquefier>
     </PPM>
 
   </Hydro>

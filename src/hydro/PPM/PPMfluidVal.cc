@@ -5,13 +5,13 @@
 using namespace Jetscape;
 using namespace std;
 
-FluidValuables::FluidValuables(std::shared_ptr<EOS> eos_in,
+FluidVariables::FluidVariables(std::shared_ptr<EOS> eos_in,
                                std::shared_ptr<Coordinates> coord_in,
                                InitData &DATA_in,
                                SCGrid &arena_in
                                ):DATA(DATA_in), arena(arena_in){
     
-    JSINFO << "<-[PPM] Creating FluidValuables ->";
+    JSINFO << "<-[PPM] Creating FluidVariables ->";
     
     grid_nx = DATA.nx;
     grid_ny = DATA.ny;
@@ -33,40 +33,40 @@ FluidValuables::FluidValuables(std::shared_ptr<EOS> eos_in,
     
 }
 
-FluidValuables::~FluidValuables(){
-    JSINFO << "<-[PPM] Deleting FluidValuables ->";
+FluidVariables::~FluidVariables(){
+    JSINFO << "<-[PPM] Deleting FluidVariables ->";
 }// destructor
 
-void FluidValuables::SetCartesian(){
-    U_0 = &FluidValuables::U_tCart;
-    U_i = &FluidValuables::U_xCart;
-    U_c = &FluidValuables::U_currentCart;
-    ZeroComp = &FluidValuables::TComp;
-    ThirdComp = &FluidValuables::ZComp;
-    Difference = &FluidValuables::DiffCart;
-    GetEfromU = &FluidValuables::EfromUCart;
-    AskDirection3 = &FluidValuables::AskDirection3Cart;
-    AskDirection5 = &FluidValuables::AskDirection5Cart;
+void FluidVariables::SetCartesian(){
+    U_0 = &FluidVariables::U_tCart;
+    U_i = &FluidVariables::U_xCart;
+    U_c = &FluidVariables::U_currentCart;
+    ZeroComp = &FluidVariables::TComp;
+    ThirdComp = &FluidVariables::ZComp;
+    Difference = &FluidVariables::DiffCart;
+    GetEfromU = &FluidVariables::EfromUCart;
+    AskDirection3 = &FluidVariables::AskDirection3Cart;
+    AskDirection5 = &FluidVariables::AskDirection5Cart;
 }
 
-void FluidValuables::SetTauEta(){
-    U_0 = &FluidValuables::U_tau;
-    U_i = &FluidValuables::U_x;
-    U_c = &FluidValuables::U_current;
-    ZeroComp = &FluidValuables::TauComp;
-    ThirdComp = &FluidValuables::EtaComp;
-    Difference = &FluidValuables::Diff;
-    GetEfromU = &FluidValuables::EfromU;
-    AskDirection3 = &FluidValuables::AskDirection3TauEta;
-    AskDirection5 = &FluidValuables::AskDirection5TauEta;
+void FluidVariables::SetTauEta(){
+    U_0 = &FluidVariables::U_tau;
+    U_i = &FluidVariables::U_x;
+    U_c = &FluidVariables::U_current;
+    ZeroComp = &FluidVariables::TauComp;
+    ThirdComp = &FluidVariables::EtaComp;
+    Difference = &FluidVariables::Diff;
+    GetEfromU = &FluidVariables::EfromU;
+    AskDirection3 = &FluidVariables::AskDirection3TauEta;
+    AskDirection5 = &FluidVariables::AskDirection5TauEta;
 }
 
 
-void FluidValuables::SetInitialProfile(){
+void FluidVariables::SetInitialProfile(){
     
     std::array<double, 5> zeros = {0.0,0.0,0.0,0.0,0.0};
     
-    JSINFO << "<-[PPM] Set Initial Fluid Valuables ->";
+    JSINFO << "<-[PPM] Set Initial Fluid Variables ->";
     for (int ix = 0; ix < grid_nx; ix++) {
         for (int iy = 0; iy < grid_ny; iy++) {
             for (int ieta = 0; ieta < grid_neta; ieta++) {
@@ -103,7 +103,7 @@ void FluidValuables::SetInitialProfile(){
     }
 }
 
-void FluidValuables::GetTotalConservedQuantities( int init ){
+void FluidVariables::GetTotalConservedQuantities( int init ){
     JSINFO << "<-[PPM] Show Conserved Quantities ->";
     double TotalE = 0.0;
     double TotalPx = 0.0;
@@ -154,7 +154,7 @@ void FluidValuables::GetTotalConservedQuantities( int init ){
     }
 }
 
-void FluidValuables::SetPreviousThermalVal(){
+void FluidVariables::SetPreviousThermalVal(){
     JSINFO << "<-[PPM] Show Conserved Quantities ->" ;
     
     double TotalE = 0.0;
@@ -222,7 +222,7 @@ void FluidValuables::SetPreviousThermalVal(){
         = (DATA.T0)*pow((coord->tau0/coord->tau),(1.0/3.0) );
         JSINFO
         << "<-[PPM] T_center = " << t_num
-        << " GeV, T_analitic = " << t_ana
+        << " GeV, T_analytic = " << t_ana
         << " GeV, deviation: " << 100*fabs(t_num - t_ana)/t_ana
         << " % ->";
     }else if(DATA.profileType == 2){
@@ -246,65 +246,65 @@ void FluidValuables::SetPreviousThermalVal(){
 
 
 
-double FluidValuables::U_tau( double e, double p, double u0){
+double FluidVariables::U_tau( double e, double p, double u0){
     return coord->tau * ( u0*u0*(e+p) - p );
 }
 
-double FluidValuables::U_x( double e, double p, double u0, double ux){
+double FluidVariables::U_x( double e, double p, double u0, double ux){
     return coord->tau * u0 * ux * (e+p);
 }
 
-double FluidValuables::U_current( double rhob, double u0 ){
+double FluidVariables::U_current( double rhob, double u0 ){
     return coord->tau * u0 * rhob;
 }
 
-double FluidValuables::U_tCart( double e, double p, double u0){
+double FluidVariables::U_tCart( double e, double p, double u0){
     return ( u0*u0*(e+p) - p );
 }
-double FluidValuables::U_xCart( double e, double p, double u0, double ux){
+double FluidVariables::U_xCart( double e, double p, double u0, double ux){
     return u0 * ux * (e+p);
 }
-double FluidValuables::U_currentCart( double rhob, double u0){
+double FluidVariables::U_currentCart( double rhob, double u0){
     return u0 * rhob;
 }
 
-double FluidValuables::TComp( double U0, double U3, double eta){
+double FluidVariables::TComp( double U0, double U3, double eta){
     return U0;
 }
-double FluidValuables::ZComp( double U0, double U3, double eta){
+double FluidVariables::ZComp( double U0, double U3, double eta){
     return U3;
 }
 
-double FluidValuables::TauComp( double U0, double U3, double eta){
+double FluidVariables::TauComp( double U0, double U3, double eta){
     return U0*cosh(eta) + U3*sinh(eta);
 }
-double FluidValuables::EtaComp( double U0, double U3, double eta){
+double FluidVariables::EtaComp( double U0, double U3, double eta){
     return U3*cosh(eta) + U0*sinh(eta);
 }
 
-double FluidValuables::Diff(double Uabs, double U0, double x){
+double FluidVariables::Diff(double Uabs, double U0, double x){
     double e = EfromU( Uabs, U0, x);
     double p = eos->P( e );
     double w = x - ( Uabs / ( U0 + coord->tau * p) );
     return w;
 }
 
-double FluidValuables::DiffCart(double Uabs, double U0, double x){
+double FluidVariables::DiffCart(double Uabs, double U0, double x){
     double e = EfromUCart( Uabs, U0, x);
     double p = eos->P( e );
     double w = x - Uabs / ( U0 + p);
     return w;
 }
 
-double FluidValuables::EfromU( double Uabs, double U0, double vtilde){
+double FluidVariables::EfromU( double Uabs, double U0, double vtilde){
     return ( U0 - Uabs * vtilde ) / coord->tau;
 }
 
-double FluidValuables::EfromUCart( double Uabs, double U0, double v ){
+double FluidVariables::EfromUCart( double Uabs, double U0, double v ){
     return ( U0 - Uabs * v );
 }
 
-void FluidValuables::SetBoundary(){
+void FluidVariables::SetBoundary(){
     //eta
     for (int ix = 3; ix < grid_nx-3; ix++) {
         for (int iy = 3; iy < grid_ny-3; iy++) {
@@ -349,11 +349,11 @@ void FluidValuables::SetBoundary(){
     }
 }
 
-void FluidValuables::CopyArena( std::array<int, 3> i_copy, std::array<int, 3> i_og){
+void FluidVariables::CopyArena( std::array<int, 3> i_copy, std::array<int, 3> i_og){
     arena(i_copy[0], i_copy[1], i_copy[2]) = arena(i_og[0], i_og[1], i_og[2]);
 }
 
-double FluidValuables::SolveV(double Uabs, double U0){
+double FluidVariables::SolveV(double Uabs, double U0){
     
     double vmin = 0.0;
     double vmax = 1.0;
@@ -373,11 +373,11 @@ double FluidValuables::SolveV(double Uabs, double U0){
     return v;
 }
 
-double FluidValuables::Direction(double Ux, double Uabs ){
+double FluidVariables::Direction(double Ux, double Uabs ){
     return ( Uabs == 0. ? 0. : Ux / Uabs);
 }
 
-void FluidValuables::CalcThermalVal( const std::array<double, 5> &U, const double Uabs,
+void FluidVariables::CalcThermalVal( const std::array<double, 5> &U, const double Uabs,
                                     std::array<double, 4> &u,
                                     double &e, double &rhob, double &p, double &temp ){
     
@@ -396,7 +396,7 @@ void FluidValuables::CalcThermalVal( const std::array<double, 5> &U, const doubl
     
 }
 
-void FluidValuables::GetThermalVal( const std::array<double, 5> &U,
+void FluidVariables::GetThermalVal( const std::array<double, 5> &U,
                                    std::array<double, 4> &u,
                                    double &e, double &rhob, double &p, double &temp ){
     
@@ -411,7 +411,7 @@ void FluidValuables::GetThermalVal( const std::array<double, 5> &U,
 }
 
 
-void FluidValuables::SetThermalVal( const std::array<int, 3> &i ){
+void FluidVariables::SetThermalVal( const std::array<int, 3> &i ){
     
     double det = arena(i[0],i[1],i[2]).U[0]*arena(i[0],i[1],i[2]).U[0];
     double uabs2 = 0.0;
@@ -496,7 +496,7 @@ void FluidValuables::SetThermalVal( const std::array<int, 3> &i ){
     }
 }
 
-std::string FluidValuables::AskDirection3Cart( int direction ){
+std::string FluidVariables::AskDirection3Cart( int direction ){
     switch (direction) {
         case 0:
             return "x";
@@ -509,7 +509,7 @@ std::string FluidValuables::AskDirection3Cart( int direction ){
     }
 }
 
-std::string FluidValuables::AskDirection3TauEta( int direction ){
+std::string FluidVariables::AskDirection3TauEta( int direction ){
     switch (direction) {
         case 0:
             return "x";
@@ -522,7 +522,7 @@ std::string FluidValuables::AskDirection3TauEta( int direction ){
     }
 }
 
-std::string FluidValuables::AskDirection5Cart( int d5 ){
+std::string FluidVariables::AskDirection5Cart( int d5 ){
     switch (d5) {
         case 0:
             return "t";
@@ -539,7 +539,7 @@ std::string FluidValuables::AskDirection5Cart( int d5 ){
     }
 }
 
-std::string FluidValuables::AskDirection5TauEta( int d5 ){
+std::string FluidVariables::AskDirection5TauEta( int d5 ){
     switch (d5) {
         case 0:
             return "tau";

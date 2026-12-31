@@ -1,5 +1,5 @@
-#ifndef PATON_ADS_H_
-#define PATON_ADS_H_
+#ifndef PARTON_ADS_H_
+#define PARTON_ADS_H_
 
 #include <string>
 #include <vector>
