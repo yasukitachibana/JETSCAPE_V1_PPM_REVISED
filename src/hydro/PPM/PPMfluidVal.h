@@ -24,6 +24,7 @@ private:
     InitData &DATA;
     SCGrid &arena;
     
+    int max_times_ab;
     int max_times;
     double err;
     double miss_energy;

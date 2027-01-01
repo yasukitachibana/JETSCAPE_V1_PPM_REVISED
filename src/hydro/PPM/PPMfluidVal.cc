@@ -20,8 +20,9 @@ FluidVariables::FluidVariables(std::shared_ptr<EOS> eos_in,
     eos = eos_in;
     coord = coord_in;
     
+    max_times_ab = 40;
     max_times = 50;
-    err = 1.0e-6;
+    err = 1.0e-10;
     
     miss_energy = 0.0;
     U0standard = eos->E(0.04);
@@ -353,12 +354,49 @@ void FluidVariables::CopyArena( std::array<int, 3> i_copy, std::array<int, 3> i_
     arena(i_copy[0], i_copy[1], i_copy[2]) = arena(i_og[0], i_og[1], i_og[2]);
 }
 
+// Solve v - f(v) = 0 for the flow speed v in [0,1].
+// Anderson-Bjorck method (a modified regula falsi that keeps the root bracketed),
+// followed by bisection if it does not converge within max_times_ab iterations.
 double FluidVariables::SolveV(double Uabs, double U0){
     
     double vmin = 0.0;
     double vmax = 1.0;
     double v;
     
+    double fmin = (this->*Difference)( Uabs, U0, vmin );
+    if( fabs(fmin) < err ){ return vmin; }
+    double fmax = (this->*Difference)( Uabs, U0, vmax );
+    
+    // v = 1 is never returned, since the Lorentz factor diverges there.
+    // Without a clear sign change, go directly to the bisection.
+    if( fmin < 0.0 && fmax > err ){
+        int side = 0; // end point replaced in the previous iteration (+1: vmax, -1: vmin)
+        for(int i = 0; i < max_times_ab; i++){
+            v = ( vmin*fmax - vmax*fmin )/( fmax - fmin );
+            double diff = (this->*Difference)( Uabs, U0, v ); // B = v - f(v)
+            if( fabs(diff) < err ){
+                return v;
+            }else if( diff > 0.0 ){
+                if( side == 1 ){
+                    double m = 1.0 - diff/fmax;
+                    fmin *= ( m > 0.0 ? m : 0.5 );
+                }
+                vmax = v;
+                fmax = diff;
+                side = 1;
+            }else{
+                if( side == -1 ){
+                    double m = 1.0 - diff/fmin;
+                    fmax *= ( m > 0.0 ? m : 0.5 );
+                }
+                vmin = v;
+                fmin = diff;
+                side = -1;
+            }
+        }
+    }
+    
+    // Bisection
     for(int i = 0; i < max_times; i++){
         v = ( vmin + vmax )/2.0;
         double diff = (this->*Difference)( Uabs, U0, v ); // B = v - f(v)
