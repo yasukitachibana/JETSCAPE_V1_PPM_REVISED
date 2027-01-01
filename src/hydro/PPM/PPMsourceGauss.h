@@ -10,6 +10,8 @@
 #include "PPMpartonAdS.h"
 
 
+#include <array>
+#include <set>
 #include <vector>
 #include <math.h>
 #include <gsl/gsl_sf_bessel.h>
@@ -51,9 +53,7 @@ private:
 
     double Correction();
     
-    void AddSourceAtAPoint(PartonAdS::Droplet drop,
-                           double weight,
-                           double r, double phi, double eta);
+    void AddDroplet( const PartonAdS::Droplet &drop, double sign );
     
     std::string GenerateFilename(std::string source_input);
 
